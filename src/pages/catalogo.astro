@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, categories, products } from '../data/site';
+---
+<Base title="Catálogo | La Ruta del Pollo" description="Pollo, muslos, milanesa, embutidos y huevos al mayor y detal. Arma tu pedido y envíalo por WhatsApp." path="/catalogo">
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow">Catálogo</p>
+      <h1>Arma tu pedido</h1>
+      <p class="sub">Elige cantidades y envía todo por WhatsApp en un toque. Al mayor desde {site.minMayor}.</p>
+    </div>
+  </section>
+
+  <div class="wrap cat-w">
+    <nav class="tabs" aria-label="Categorías">
+      {categories.map((c) => <a href={`#${c.id}`}>{c.name}</a>)}
+    </nav>
+
+    {categories.map((c) => (
+      <section id={c.id} class="grp">
+        <h2>{c.name}</h2>
+        <div class="grid">
+          {products.filter((p) => p.cat === c.id).map((p) => (
+            <article class="card" data-id={p.id} data-name={p.name} data-unit={p.unit}>
+              {p.tag && <span class="tag">{p.tag}</span>}
+              <h3>{p.name}</h3>
+              <p>{p.desc}</p>
+              <div class="row">
+                <span class="unit">Por {p.unit}</span>
+                <div class="step" role="group" aria-label={`Cantidad de ${p.name}`}>
+                  <button type="button" data-d="-1" aria-label="Quitar uno">−</button>
+                  <output aria-live="polite">0</output>
+                  <button type="button" data-d="1" aria-label="Agregar uno">+</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="bar" id="bar" hidden>
+    <div class="wrap bar-in">
+      <div><b id="count">0</b> productos en tu pedido</div>
+      <button class="btn btn-y" id="open" type="button">Revisar y enviar</button>
+    </div>
+  </div>
+
+  <dialog id="dlg">
+    <form method="dialog" class="dlg-h"><h2>Tu pedido</h2><button aria-label="Cerrar">✕</button></form>
+    <ul id="list"></ul>
+    <label>Tu nombre<input id="nm" type="text" autocomplete="name" placeholder="Ej: María Pérez" /></label>
+    <fieldset><legend>Compra</legend>
+      <label class="rad"><input type="radio" name="mode" value="al detal" checked /> Al detal</label>
+      <label class="rad"><input type="radio" name="mode" value="al mayor" /> Al mayor</label>
+    </fieldset>
+    <label>Notas (opcional)<textarea id="nt" rows="2" placeholder="Hora de retiro, empaque, etc."></textarea></label>
+    <button class="btn btn-g" id="send" type="button">Enviar pedido por WhatsApp</button>
+    <button class="clear" id="clear" type="button">Vaciar pedido</button>
+  </dialog>
+
+  <script define:vars={{ wa: site.whatsapp }}>
+    const KEY = 'lrp-cart';
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+    const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} };
+    let cart = load();
+    const cards = [...document.querySelectorAll('.card')];
+    const bar = document.getElementById('bar'), count = document.getElementById('count');
+    const render = () => {
+      let n = 0;
+      cards.forEach((c) => { const q = cart[c.dataset.id] || 0; c.querySelector('output').textContent = q; c.classList.toggle('on', q > 0); n += q > 0 ? 1 : 0; });
+      count.textContent = n; bar.hidden = n === 0;
+    };
+    document.querySelectorAll('.step button').forEach((b) => b.addEventListener('click', () => {
+      const id = b.closest('.card').dataset.id;
+      cart[id] = Math.max(0, (cart[id] || 0) + Number(b.dataset.d));
+      if (!cart[id]) delete cart[id];
+      save(cart); render();
+    }));
+    const dlg = document.getElementById('dlg'), list = document.getElementById('list');
+    const lines = () => cards.filter((c) => cart[c.dataset.id]).map((c) => `• ${cart[c.dataset.id]} ${c.dataset.unit}${cart[c.dataset.id] > 1 && c.dataset.unit !== 'kg' ? 's' : ''} de ${c.dataset.name}`);
+    document.getElementById('open').addEventListener('click', () => {
+      list.innerHTML = lines().map((l) => `<li>${l.slice(2)}</li>`).join(''); dlg.showModal();
+    });
+    document.getElementById('clear').addEventListener('click', () => { cart = {}; save(cart); render(); dlg.close(); });
+    document.getElementById('send').addEventListener('click', () => {
+      const name = document.getElementById('nm').value.trim();
+      const mode = dlg.querySelector('input[name=mode]:checked').value;
+      const notes = document.getElementById('nt').value.trim();
+      const msg = ['Hola La Ruta del Pollo, quiero hacer este pedido:', ...lines(), '', `Compra: ${mode}`, name && `Nombre: ${name}`, notes && `Notas: ${notes}`].filter((x) => x !== '' && x !== false && x !== undefined).join('\n');
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+    render();
+  </script>
+</Base>
+
+<style>
+  .head { padding: clamp(40px, 7vw, 88px) 0 24px; background: radial-gradient(700px 300px at 85% 0, rgba(63,191,74,.25), transparent 70%); }
+  h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 800; margin: 10px 0 14px; }
+  .sub { color: var(--mut); font-size: 19px; max-width: 560px; margin: 0; }
+  .tabs { position: sticky; top: 73px; z-index: 20; display: flex; gap: 10px; padding: 14px 0; background: var(--bg); overflow-x: auto; }
+  .tabs a { white-space: nowrap; border: 1px solid var(--line); padding: 8px 18px; border-radius: 999px; font-family: var(--title); text-transform: uppercase; font-weight: 700; letter-spacing: .05em; font-size: 17px; color: var(--mut); }
+  .tabs a:hover { border-color: var(--yellow); color: var(--ink); }
+  .grp { padding: 36px 0 12px; scroll-margin-top: 150px; } .grp h2 { font-size: clamp(36px, 5vw, 56px); color: var(--yellow); margin-bottom: 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 26px 24px 22px; display: grid; gap: 10px; align-content: start; transition: border-color .2s, transform .2s; }
+  .card:hover { transform: translateY(-3px); } .card.on { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+  .card h3 { font-size: 34px; } .card p { color: var(--mut); margin: 0; font-size: 15px; min-height: 46px; }
+  .tag { position: absolute; top: -12px; right: 16px; background: var(--red); color: #fff; font-family: var(--title); font-weight: 800; text-transform: uppercase; font-size: 14px; padding: 4px 10px; letter-spacing: .05em; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .unit { color: var(--mut); font-size: 14px; }
+  .step { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; }
+  .step button { width: 44px; height: 44px; background: none; border: 0; color: var(--ink); font-size: 24px; cursor: pointer; } .step button:hover { background: var(--green); color: #04130a; }
+  .step output { min-width: 40px; text-align: center; font-family: var(--title); font-size: 26px; font-weight: 700; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--yellow); color: #111; box-shadow: 0 -10px 30px rgba(0,0,0,.4); }
+  .bar[hidden] { display: none; } .bar-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; font-weight: 600; padding-right: 90px; }
+  .bar .btn { background: #111; color: var(--yellow); padding: 12px 20px; }
+  .cat-w { padding-bottom: 140px; }
+  dialog { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; width: min(520px, calc(100% - 32px)); padding: 24px; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  .dlg-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; } .dlg-h h2 { font-size: 40px; }
+  .dlg-h button { background: none; border: 0; color: var(--ink); font-size: 22px; cursor: pointer; }
+  dialog ul { padding-left: 18px; margin: 0 0 14px; display: grid; gap: 4px; }
+  dialog label { display: grid; gap: 6px; margin-bottom: 14px; font-size: 14px; color: var(--mut); }
+  dialog input[type=text], dialog textarea { background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 12px; font: inherit; border-radius: 4px; }
+  fieldset { border: 0; padding: 0; margin: 0 0 14px; display: flex; gap: 20px; flex-wrap: wrap; } legend { color: var(--mut); font-size: 14px; margin-bottom: 6px; }
+  .rad { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ink); font-size: 16px; }
+  dialog .btn { width: 100%; } .clear { background: none; border: 0; color: var(--mut); margin-top: 12px; width: 100%; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 860px) { .tabs { top: 120px; } .bar-in { padding-right: var(--pad); } .bar { bottom: 0; } }
+</style>

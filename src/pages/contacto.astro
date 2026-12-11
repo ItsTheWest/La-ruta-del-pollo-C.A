@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, products } from '../data/site';
+---
+<Base title="Contacto | La Ruta del Pollo" description="Escríbenos por WhatsApp, visítanos en Quinta Crespo, Caracas o síguenos en Instagram. Venta al mayor y detal." path="/contacto">
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow">Contacto</p>
+      <h1>Hablemos de<br />tu pedido</h1>
+    </div>
+  </section>
+
+  <div class="wrap grid">
+    <form id="f" class="form" novalidate>
+      <h2>Escríbenos</h2>
+      <p class="hint">Llena tus datos y se abrirá WhatsApp con el mensaje listo para enviar.</p>
+      <label>Nombre<input id="name" type="text" required autocomplete="name" placeholder="Tu nombre" /></label>
+      <fieldset><legend>Compra</legend>
+        <label class="rad"><input type="radio" name="mode" value="al detal" checked /> Al detal</label>
+        <label class="rad"><input type="radio" name="mode" value="al mayor" /> Al mayor (desde {site.minMayor})</label>
+      </fieldset>
+      <label>Producto de interés
+        <select id="prod">
+          <option value="">Consulta general</option>
+          {products.map((p) => <option value={p.name}>{p.name}</option>)}
+        </select>
+      </label>
+      <label>Cantidad aproximada<input id="qty" type="text" placeholder="Ej: 40 kg" /></label>
+      <label>Mensaje<textarea id="msg" rows="4" placeholder="Cuéntanos qué necesitas"></textarea></label>
+      <p class="err" id="err" role="alert" hidden>Escribe tu nombre para continuar.</p>
+      <button class="btn btn-g" type="submit">Enviar por WhatsApp</button>
+    </form>
+
+    <aside class="info">
+      <div class="blk"><h3>WhatsApp</h3><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">{site.phoneLabel}</a></div>
+      <div class="blk"><h3>Ubicación</h3><p>{site.address}</p><a href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps →</a></div>
+      <div class="blk"><h3>Horario</h3><p>{site.hours}</p></div>
+      <div class="blk"><h3>Instagram</h3><a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></div>
+      <a class="btn btn-y" href="/catalogo">Ir al catálogo</a>
+    </aside>
+  </div>
+
+  <script define:vars={{ wa: site.whatsapp }}>
+    const f = document.getElementById('f'), err = document.getElementById('err');
+    let cart = {}; try { cart = JSON.parse(localStorage.getItem('lrp-cart')) || {}; } catch {}
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      if (!name) { err.hidden = false; document.getElementById('name').focus(); return; }
+      err.hidden = true;
+      const mode = f.querySelector('input[name=mode]:checked').value;
+      const prod = document.getElementById('prod').value, qty = document.getElementById('qty').value.trim(), msg = document.getElementById('msg').value.trim();
+      const parts = ['Hola La Ruta del Pollo, soy ' + name + '.', `Quiero comprar ${mode}.`];
+      if (prod) parts.push('Producto: ' + prod + (qty ? ` (${qty})` : ''));
+      else if (qty) parts.push('Cantidad: ' + qty);
+      if (msg) parts.push('', msg);
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(parts.join('\n'))}`, '_blank', 'noopener');
+    });
+  </script>
+</Base>
+
+<style>
+  .head { padding: clamp(40px, 7vw, 88px) 0 24px; background: radial-gradient(700px 300px at 85% 0, rgba(246,194,26,.18), transparent 70%); }
+  h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 800; margin-top: 10px; }
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding-top: 32px; padding-bottom: 100px; align-items: start; }
+  .form { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 16px; }
+  .form h2 { font-size: 44px; color: var(--yellow); } .hint { color: var(--mut); margin: 0; }
+  label { display: grid; gap: 6px; font-size: 14px; color: var(--mut); }
+  input[type=text], select, textarea { background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 14px; font: inherit; font-size: 16px; border-radius: 4px; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); border-color: var(--green); }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 22px; flex-wrap: wrap; } legend { color: var(--mut); font-size: 14px; margin-bottom: 8px; }
+  .rad { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; }
+  .err { color: #ff8a8a; margin: 0; } .form .btn { justify-self: start; }
+  .info { display: grid; gap: 14px; }
+  .blk { border-left: 4px solid var(--green); padding: 6px 0 6px 18px; }
+  .blk h3 { font-size: 26px; color: var(--yellow); margin-bottom: 6px; } .blk p { margin: 0 0 4px; }
+  .blk a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; } .blk a:hover { color: var(--yellow); }
+  .info .btn { justify-self: start; text-decoration: none; margin-top: 10px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+</style>

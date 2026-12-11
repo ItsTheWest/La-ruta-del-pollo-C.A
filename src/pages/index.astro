@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, waLink, categories } from '../data/site';
+
+const marquee = ['Pollo fresco', 'Venta al mayor', 'Venta al detal', 'Muslos', 'Milanesa', 'Jamón ahumado', 'Huevos', 'Quinta Crespo'];
+const steps = [
+  ['Elige', 'Entra al catálogo y arma tu pedido con las cantidades que necesitas.'],
+  ['Envía', 'Un toque y tu pedido llega a nuestro WhatsApp ya escrito, con tus datos.'],
+  ['Confirmamos', 'Te respondemos con costos, disponibilidad y forma de pago.'],
+  ['Retira', 'Pasas por Quinta Crespo en nuestro horario y te llevas tu pollo fresco.'],
+];
+const faqs = [
+  ['¿Venden al mayor y al detal?', `Sí. Al detal desde la cantidad que necesites y al mayor a partir de ${site.minMayor}.`],
+  ['¿Cómo hago mi pedido?', 'Desde el catálogo armas tu lista y se envía por WhatsApp. También puedes escribirnos desde Contacto.'],
+  ['¿Dónde están ubicados?', `En ${site.address}. Puedes abrir la ubicación en Google Maps desde la página de contacto.`],
+  ['¿Cuál es el horario?', `${site.hours}.`],
+  ['¿Qué productos manejan?', 'Aves beneficiadas, muslos, milanesa, embutidos y fiambres, y huevos. Mira el catálogo completo.'],
+];
+---
+<Base title="La Ruta del Pollo | Pollo fresco al mayor y detal en Quinta Crespo, Caracas" description="Distribuidora de aves beneficiadas, embutidos y huevos. Venta al mayor y al detal en Quinta Crespo, Caracas. Pide por WhatsApp." path="/">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-t">
+        <p class="eyebrow">Pollo · Embutidos · Huevos</p>
+        <h1>Del corral<br />a tu mesa.<br /><em>Sin vueltas.</em></h1>
+        <p class="lead">Distribuidora de aves beneficiadas en {site.address}. Venta al mayor desde {site.minMayor} y al detal. Armas tu pedido y lo cerramos por WhatsApp.</p>
+        <div class="ctas">
+          <a class="btn btn-y" href="/catalogo">Ver catálogo</a>
+          <a class="btn btn-o" href={waLink('Hola La Ruta del Pollo, quiero información y costos.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-l" aria-hidden="true">
+        <div class="disc"><img src="/img/logo.png" alt="" width="360" height="360" /></div>
+        <span class="chip c1">Al mayor desde {site.minMayor}</span>
+        <span class="chip c2">Pollo fresco</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap stats-in">
+      <div><b>{site.followers}</b><span>seguidores en Instagram</span></div>
+      <div><b>{site.posts}</b><span>publicaciones</span></div>
+      <div><b>{site.minMayor}</b><span>mínimo al mayor</span></div>
+      <div><b>Lun–Mié</b><span>6:00 am a 3:00 pm</span></div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true">
+    <div class="track">
+      {[0, 1].map(() => marquee.map((m) => <span>{m} <i>//</i></span>))}
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h rv"><p class="eyebrow">01 · Qué vendemos</p><h2>Lo que mueve tu cocina</h2><p>Tres líneas de producto, todas con venta al mayor y al detal.</p></div>
+      <div class="cats">
+        {categories.map((c, i) => (
+          <a class="cat rv" href={`/catalogo#${c.id}`} style={`transition-delay:${i * 90}ms`}>
+            <span class="n">0{i + 1}</span>
+            <h3>{c.name}</h3>
+            <p>{c.desc}</p>
+            <span class="go">Ver productos →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap">
+      <div class="sec-h rv"><p class="eyebrow">02 · Detal y mayor</p><h2>Para tu casa o para tu negocio</h2></div>
+      <div class="two">
+        <div class="box rv"><h3>Al detal</h3><ul><li>Compras la cantidad que necesitas</li><li>Producto fresco y bien empacado</li><li>Pedido por WhatsApp, retiras en tienda</li></ul></div>
+        <div class="box hi rv"><h3>Al mayor</h3><ul><li>A partir de {site.minMayor}</li><li>Precios para restaurantes, abastos y revendedores</li><li>Cotización directa por WhatsApp</li></ul>
+          <a class="btn btn-y" href={waLink('Hola La Ruta del Pollo, quiero precios al mayor.')} target="_blank" rel="noopener">Quiero precios al mayor</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h rv"><p class="eyebrow">03 · Cómo pedir</p><h2>De tu pedido a tu mesa</h2></div>
+      <ol class="steps">
+        {steps.map(([t, d], i) => <li class="rv" style={`transition-delay:${i * 90}ms`}><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap faq-w">
+      <div class="sec-h rv"><p class="eyebrow">04 · Preguntas</p><h2>Resolvemos tus dudas</h2></div>
+      <div class="faq rv">
+        {faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap rv">
+      <h2>¿Listo para surtirte?</h2>
+      <p>Arma tu pedido en el catálogo o escríbenos directo.</p>
+      <div class="ctas">
+        <a class="btn btn-y" href="/catalogo">Armar mi pedido</a>
+        <a class="btn btn-o" href="/contacto">Contacto</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: radial-gradient(900px 500px at 80% 30%, rgba(63,191,74,.28), transparent 60%), var(--bg); overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(48px, 8vw, 112px); }
+  h1 { font-size: clamp(56px, 9.5vw, 132px); font-weight: 800; margin: 14px 0 22px; }
+  h1 em { font-style: normal; color: var(--yellow); }
+  .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--mut); max-width: 540px; margin: 0 0 30px; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .hero-t > * { animation: up .8s both; } .hero-t > *:nth-child(2) { animation-delay: .1s; } .hero-t > *:nth-child(3) { animation-delay: .2s; } .hero-t > *:nth-child(4) { animation-delay: .3s; }
+  @keyframes up { from { opacity: 0; transform: translateY(24px); } }
+  .hero-l { position: relative; display: grid; place-items: center; }
+  .disc { width: min(100%, 420px); aspect-ratio: 1; border-radius: 50%; padding: 14px; background: conic-gradient(var(--yellow), var(--red), var(--green), var(--yellow)); animation: spin-in 1s both; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  .disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  @keyframes spin-in { from { opacity: 0; transform: scale(.85) rotate(-8deg); } }
+  .chip { position: absolute; font-family: var(--title); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 10px 16px; border-radius: 4px; font-size: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
+  .c1 { background: var(--yellow); color: #111; left: -4%; bottom: 14%; transform: rotate(-4deg); }
+  .c2 { background: var(--red); color: #fff; right: 0; top: 8%; transform: rotate(3deg); }
+  .stats { background: var(--yellow); color: #111; }
+  .stats-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 28px; padding-bottom: 28px; }
+  .stats b { display: block; font-family: var(--title); font-size: clamp(32px, 4.4vw, 56px); line-height: 1; font-weight: 800; text-transform: uppercase; }
+  .stats span { font-weight: 600; font-size: 14px; }
+  .marq { overflow: hidden; background: #000; padding: 16px 0; border-block: 1px solid var(--line); }
+  .track { display: flex; gap: 28px; width: max-content; animation: slide 30s linear infinite; }
+  .marq:hover .track { animation-play-state: paused; }
+  .track span { font-family: var(--title); font-weight: 800; font-size: 28px; text-transform: uppercase; white-space: nowrap; }
+  .track i { color: var(--green); font-style: normal; margin-left: 28px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .alt { background: var(--surface); }
+  .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .cat { background: var(--surface); border: 1px solid var(--line); padding: 32px 28px; display: grid; gap: 12px; align-content: start; min-height: 280px; transition: transform .25s, border-color .25s, background .25s; border-radius: 6px; }
+  .cat:hover { transform: translateY(-6px); border-color: var(--green); background: #12301e; }
+  .n { font-family: var(--title); font-size: 56px; color: var(--green); font-weight: 800; line-height: 1; }
+  .cat h3 { font-size: 40px; } .cat p { color: var(--mut); margin: 0; }
+  .go { margin-top: auto; font-family: var(--title); font-weight: 800; text-transform: uppercase; color: var(--yellow); font-size: 20px; letter-spacing: .05em; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .box { border: 1px solid var(--line); padding: 36px 32px; display: grid; gap: 18px; align-content: start; border-radius: 6px; background: var(--bg); }
+  .box.hi { background: linear-gradient(160deg, #14471f, #0d2d16); border-color: var(--green); }
+  .box h3 { font-size: 48px; color: var(--yellow); }
+  .box ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink); } .box .btn { justify-self: start; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .steps li { border-top: 4px solid var(--yellow); padding-top: 18px; display: grid; gap: 10px; }
+  .steps span { font-family: var(--title); font-size: 48px; font-weight: 800; color: var(--green); line-height: 1; }
+  .steps h3 { font-size: 32px; } .steps p { color: var(--mut); margin: 0; }
+  .faq-w { max-width: 900px; }
+  details { border-bottom: 1px solid var(--line); padding: 20px 0; }
+  summary { cursor: pointer; font-family: var(--title); text-transform: uppercase; font-weight: 700; font-size: 26px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--yellow); font-size: 32px; line-height: 1; }
+  details[open] summary::after { content: '−'; }
+  details p { color: var(--mut); margin: 12px 0 0; max-width: 640px; }
+  .final { background: linear-gradient(120deg, #1f8a2f, var(--lime)); color: #04130a; padding: clamp(56px, 9vw, 110px) 0; text-align: center; }
+  .final h2 { font-size: clamp(44px, 8vw, 104px); } .final p { font-size: 20px; font-weight: 500; margin: 14px 0 28px; }
+  .final .ctas { justify-content: center; } .final .btn-o { border-color: #04130a; color: #04130a; } .final .btn-o:hover { background: #04130a; color: var(--ink); }
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; } .hero-l { order: -1; max-width: 280px; margin: 0 auto; }
+    .stats-in { grid-template-columns: 1fr 1fr; } .cats, .two, .steps { grid-template-columns: 1fr; }
+    .c1 { left: -10%; } .c2 { right: -6%; }
+  }
+</style>
