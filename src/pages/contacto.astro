@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, products } from '../data/site';
+import { site, products, img } from '../data/site';
 ---
 <Base title="Contacto | La Ruta del Pollo" description="Escríbenos por WhatsApp, visítanos en Quinta Crespo, Caracas o síguenos en Instagram. Venta al mayor y detal." path="/contacto">
   <section class="head">
-    <div class="wrap">
+    <img src={img('detal')} alt="" width="1200" height="900" fetchpriority="high" />
+    <div class="head-s"></div>
+    <div class="wrap head-in">
       <p class="eyebrow">Contacto</p>
       <h1>Hablemos de<br />tu pedido</h1>
     </div>
@@ -36,13 +38,13 @@ import { site, products } from '../data/site';
       <div class="blk"><h3>Ubicación</h3><p>{site.address}</p><a href={site.mapsUrl} target="_blank" rel="noopener">Abrir en Google Maps →</a></div>
       <div class="blk"><h3>Horario</h3><p>{site.hours}</p></div>
       <div class="blk"><h3>Instagram</h3><a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a></div>
-      <a class="btn btn-y" href="/catalogo">Ir al catálogo</a>
+      <img class="side" src={img('mayor')} alt="Carnicero preparando producto fresco" width="1200" height="900" loading="lazy" />
+      <a class="btn btn-od" href="/catalogo">Ir al catálogo</a>
     </aside>
   </div>
 
   <script define:vars={{ wa: site.whatsapp }}>
     const f = document.getElementById('f'), err = document.getElementById('err');
-    let cart = {}; try { cart = JSON.parse(localStorage.getItem('lrp-cart')) || {}; } catch {}
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('name').value.trim();
@@ -60,21 +62,26 @@ import { site, products } from '../data/site';
 </Base>
 
 <style>
-  .head { padding: clamp(40px, 7vw, 88px) 0 24px; background: radial-gradient(700px 300px at 85% 0, rgba(246,194,26,.18), transparent 70%); }
+  .head { position: relative; color: #fff; overflow: hidden; background: var(--green-x); }
+  .head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .head-s { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(6,46,19,.92), rgba(11,74,31,.6)); }
+  .head-in { position: relative; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(40px, 6vw, 72px); }
+  .head .eyebrow { color: var(--yellow); }
   h1 { font-size: clamp(52px, 9vw, 120px); font-weight: 800; margin-top: 10px; }
-  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding-top: 32px; padding-bottom: 100px; align-items: start; }
-  .form { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 4vw, 40px); display: grid; gap: 16px; }
-  .form h2 { font-size: 44px; color: var(--yellow); } .hint { color: var(--mut); margin: 0; }
+  .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding-top: 48px; padding-bottom: 100px; align-items: start; }
+  .form { background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: clamp(22px, 4vw, 40px); display: grid; gap: 16px; }
+  .form h2 { font-size: 44px; color: var(--green-d); } .hint { color: var(--mut); margin: 0; }
   label { display: grid; gap: 6px; font-size: 14px; color: var(--mut); }
-  input[type=text], select, textarea { background: var(--bg); border: 1px solid var(--line); color: var(--ink); padding: 14px; font: inherit; font-size: 16px; border-radius: 4px; }
+  input[type=text], select, textarea { background: #fff; border: 1.5px solid var(--line); color: var(--ink); padding: 14px; font: inherit; font-size: 16px; border-radius: 6px; min-height: 48px; }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--green); border-color: var(--green); }
   fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 22px; flex-wrap: wrap; } legend { color: var(--mut); font-size: 14px; margin-bottom: 8px; }
   .rad { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 16px; }
-  .err { color: #ff8a8a; margin: 0; } .form .btn { justify-self: start; }
-  .info { display: grid; gap: 14px; }
-  .blk { border-left: 4px solid var(--green); padding: 6px 0 6px 18px; }
-  .blk h3 { font-size: 26px; color: var(--yellow); margin-bottom: 6px; } .blk p { margin: 0 0 4px; }
-  .blk a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; } .blk a:hover { color: var(--yellow); }
-  .info .btn { justify-self: start; text-decoration: none; margin-top: 10px; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .err { color: #b3261e; margin: 0; font-weight: 600; } .form .btn { justify-self: start; }
+  .info { display: grid; gap: 16px; }
+  .blk { border-left: 4px solid var(--green); padding: 4px 0 4px 18px; }
+  .blk h3 { font-size: 26px; color: var(--green-d); margin-bottom: 6px; } .blk p { margin: 0 0 4px; }
+  .blk a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; } .blk a:hover { color: var(--green-d); }
+  .side { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 8px; }
+  .info .btn { justify-self: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; padding-top: 32px; } }
 </style>

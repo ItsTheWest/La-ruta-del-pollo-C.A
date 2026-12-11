@@ -1,2 +1,2 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://la-ruta-del-pollo.vercel.app' });
+export default defineConfig({ site: 'https://larutadelpollo-tecnosolucioneslr.vercel.app' });

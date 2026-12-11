@@ -1,7 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, waLink, categories } from '../data/site';
+import { site, waLink, categories, img } from '../data/site';
 
+const slides = [
+  { src: 'hero', alt: 'Pollo fresco en un puesto de mercado' },
+  { src: 'mostrador', alt: 'Carne fresca exhibida en el mostrador' },
+  { src: 'mayor', alt: 'Carnicero preparando producto para venta al mayor' },
+];
 const marquee = ['Pollo fresco', 'Venta al mayor', 'Venta al detal', 'Muslos', 'Milanesa', 'Jamón ahumado', 'Huevos', 'Quinta Crespo'];
 const steps = [
   ['Elige', 'Entra al catálogo y arma tu pedido con las cantidades que necesitas.'],
@@ -18,21 +23,21 @@ const faqs = [
 ];
 ---
 <Base title="La Ruta del Pollo | Pollo fresco al mayor y detal en Quinta Crespo, Caracas" description="Distribuidora de aves beneficiadas, embutidos y huevos. Venta al mayor y al detal en Quinta Crespo, Caracas. Pide por WhatsApp." path="/">
-  <section class="hero">
+  <section class="hero" aria-label="Presentación">
+    <div class="slides" aria-hidden="true">
+      {slides.map((s, i) => <img class={i === 0 ? 'on' : ''} src={img(s.src)} alt="" width="1600" height="1000" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />)}
+    </div>
+    <div class="shade"></div>
     <div class="wrap hero-in">
-      <div class="hero-t">
-        <p class="eyebrow">Pollo · Embutidos · Huevos</p>
-        <h1>Del corral<br />a tu mesa.<br /><em>Sin vueltas.</em></h1>
-        <p class="lead">Distribuidora de aves beneficiadas en {site.address}. Venta al mayor desde {site.minMayor} y al detal. Armas tu pedido y lo cerramos por WhatsApp.</p>
-        <div class="ctas">
-          <a class="btn btn-y" href="/catalogo">Ver catálogo</a>
-          <a class="btn btn-o" href={waLink('Hola La Ruta del Pollo, quiero información y costos.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
-        </div>
+      <p class="eyebrow">Pollo · Embutidos · Huevos</p>
+      <h1>Del corral<br />a tu mesa.<br /><em>Sin vueltas.</em></h1>
+      <p class="lead">Distribuidora de aves beneficiadas en {site.address}. Venta al mayor desde {site.minMayor} y al detal. Armas tu pedido y lo cerramos por WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn btn-y" href="/catalogo">Ver catálogo</a>
+        <a class="btn btn-o" href={waLink('Hola La Ruta del Pollo, quiero información y costos.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
-      <div class="hero-l" aria-hidden="true">
-        <div class="disc"><img src="/img/logo.png" alt="" width="360" height="360" /></div>
-        <span class="chip c1">Al mayor desde {site.minMayor}</span>
-        <span class="chip c2">Pollo fresco</span>
+      <div class="segs" aria-hidden="true">
+        {slides.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}
       </div>
     </div>
   </section>
@@ -58,28 +63,33 @@ const faqs = [
       <div class="cats">
         {categories.map((c, i) => (
           <a class="cat rv" href={`/catalogo#${c.id}`} style={`transition-delay:${i * 90}ms`}>
-            <span class="n">0{i + 1}</span>
-            <h3>{c.name}</h3>
-            <p>{c.desc}</p>
-            <span class="go">Ver productos →</span>
+            <img src={img(c.image)} alt={c.alt} width="900" height="675" loading="lazy" />
+            <div class="cat-b"><span class="n">0{i + 1}</span><h3>{c.name}</h3><p>{c.desc}</p><span class="go">Ver productos →</span></div>
           </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="sec alt">
+  <section class="sec cream">
     <div class="wrap">
       <div class="sec-h rv"><p class="eyebrow">02 · Detal y mayor</p><h2>Para tu casa o para tu negocio</h2></div>
       <div class="two">
-        <div class="box rv"><h3>Al detal</h3><ul><li>Compras la cantidad que necesitas</li><li>Producto fresco y bien empacado</li><li>Pedido por WhatsApp, retiras en tienda</li></ul></div>
-        <div class="box hi rv"><h3>Al mayor</h3><ul><li>A partir de {site.minMayor}</li><li>Precios para restaurantes, abastos y revendedores</li><li>Cotización directa por WhatsApp</li></ul>
+        <div class="box rv">
+          <img src={img('detal')} alt="Cortes de carne fresca en bandeja" width="1200" height="900" loading="lazy" />
+          <div class="box-b"><h3>Al detal</h3><ul><li>Compras la cantidad que necesitas</li><li>Producto fresco y bien empacado</li><li>Pedido por WhatsApp, retiras en tienda</li></ul>
+          <a class="btn btn-od" href="/catalogo">Armar mi pedido</a></div>
+        </div>
+        <div class="box hi rv">
+          <img src={img('mayor')} alt="Carnicero preparando producto para venta al mayor" width="1200" height="900" loading="lazy" />
+          <div class="box-b"><h3>Al mayor</h3><ul><li>A partir de {site.minMayor}</li><li>Precios para restaurantes, abastos y revendedores</li><li>Cotización directa por WhatsApp</li></ul>
           <a class="btn btn-y" href={waLink('Hola La Ruta del Pollo, quiero precios al mayor.')} target="_blank" rel="noopener">Quiero precios al mayor</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec green">
     <div class="wrap">
       <div class="sec-h rv"><p class="eyebrow">03 · Cómo pedir</p><h2>De tu pedido a tu mesa</h2></div>
       <ol class="steps">
@@ -88,7 +98,7 @@ const faqs = [
     </div>
   </section>
 
-  <section class="sec alt">
+  <section class="sec">
     <div class="wrap faq-w">
       <div class="sec-h rv"><p class="eyebrow">04 · Preguntas</p><h2>Resolvemos tus dudas</h2></div>
       <div class="faq rv">
@@ -98,6 +108,8 @@ const faqs = [
   </section>
 
   <section class="final">
+    <img src={img('mostrador')} alt="" width="1200" height="900" loading="lazy" />
+    <div class="final-s"></div>
     <div class="wrap rv">
       <h2>¿Listo para surtirte?</h2>
       <p>Arma tu pedido en el catálogo o escríbenos directo.</p>
@@ -107,63 +119,88 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <script>
+    const imgs = [...document.querySelectorAll('.slides img')] as HTMLElement[];
+    const segs = [...document.querySelectorAll('.segs span')] as HTMLElement[];
+    let i = 0;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        imgs[i].classList.remove('on'); segs[i].classList.remove('on');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('on'); segs[i].classList.add('on');
+      }, 5500);
+    }
+  </script>
 </Base>
 
 <style>
-  .hero { background: radial-gradient(900px 500px at 80% 30%, rgba(63,191,74,.28), transparent 60%), var(--bg); overflow: hidden; }
-  .hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; padding-top: clamp(40px, 7vw, 96px); padding-bottom: clamp(48px, 8vw, 112px); }
-  h1 { font-size: clamp(56px, 9.5vw, 132px); font-weight: 800; margin: 14px 0 22px; }
+  .hero { position: relative; color: #fff; min-height: min(86svh, 760px); display: flex; align-items: flex-end; overflow: hidden; background: var(--green-x); }
+  .slides, .slides img, .shade { position: absolute; inset: 0; }
+  .slides img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 7s ease; }
+  .slides img.on { opacity: 1; transform: scale(1); }
+  .shade { background: linear-gradient(180deg, rgba(6,46,19,.55) 0%, rgba(6,46,19,.35) 35%, rgba(6,46,19,.88) 100%), linear-gradient(90deg, rgba(6,46,19,.7), transparent 70%); }
+  .hero-in { position: relative; padding-top: 80px; padding-bottom: 36px; }
+  .hero .eyebrow { color: var(--yellow); }
+  h1 { font-size: clamp(56px, 10vw, 140px); font-weight: 800; margin: 14px 0 20px; }
   h1 em { font-style: normal; color: var(--yellow); }
-  .lead { font-size: clamp(17px, 1.6vw, 20px); color: var(--mut); max-width: 540px; margin: 0 0 30px; }
+  .lead { font-size: clamp(17px, 1.6vw, 20px); max-width: 560px; margin: 0 0 28px; color: #eaf3ec; }
   .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
-  .hero-t > * { animation: up .8s both; } .hero-t > *:nth-child(2) { animation-delay: .1s; } .hero-t > *:nth-child(3) { animation-delay: .2s; } .hero-t > *:nth-child(4) { animation-delay: .3s; }
+  .hero-in > * { animation: up .8s both; } .hero-in > *:nth-child(2) { animation-delay: .1s; } .hero-in > *:nth-child(3) { animation-delay: .2s; } .hero-in > *:nth-child(4) { animation-delay: .3s; }
   @keyframes up { from { opacity: 0; transform: translateY(24px); } }
-  .hero-l { position: relative; display: grid; place-items: center; }
-  .disc { width: min(100%, 420px); aspect-ratio: 1; border-radius: 50%; padding: 14px; background: conic-gradient(var(--yellow), var(--red), var(--green), var(--yellow)); animation: spin-in 1s both; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
-  .disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-  @keyframes spin-in { from { opacity: 0; transform: scale(.85) rotate(-8deg); } }
-  .chip { position: absolute; font-family: var(--title); font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 10px 16px; border-radius: 4px; font-size: 18px; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
-  .c1 { background: var(--yellow); color: #111; left: -4%; bottom: 14%; transform: rotate(-4deg); }
-  .c2 { background: var(--red); color: #fff; right: 0; top: 8%; transform: rotate(3deg); }
-  .stats { background: var(--yellow); color: #111; }
+  .segs { display: flex; gap: 8px; margin-top: 40px; max-width: 520px; }
+  .segs span { flex: 1; height: 4px; background: rgba(255,255,255,.3); border-radius: 2px; overflow: hidden; position: relative; }
+  .segs span::after { content: ''; position: absolute; inset: 0; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
+  .segs span.on::after { animation: fill 5.5s linear forwards; }
+  @keyframes fill { to { transform: scaleX(1); } }
+  .stats { background: var(--green); color: #fff; }
   .stats-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 28px; padding-bottom: 28px; }
-  .stats b { display: block; font-family: var(--title); font-size: clamp(32px, 4.4vw, 56px); line-height: 1; font-weight: 800; text-transform: uppercase; }
+  .stats b { display: block; font-family: var(--title); font-size: clamp(32px, 4.4vw, 56px); line-height: 1; font-weight: 800; text-transform: uppercase; color: var(--yellow); }
   .stats span { font-weight: 600; font-size: 14px; }
-  .marq { overflow: hidden; background: #000; padding: 16px 0; border-block: 1px solid var(--line); }
+  .marq { overflow: hidden; background: var(--green-d); padding: 14px 0; }
   .track { display: flex; gap: 28px; width: max-content; animation: slide 30s linear infinite; }
   .marq:hover .track { animation-play-state: paused; }
-  .track span { font-family: var(--title); font-weight: 800; font-size: 28px; text-transform: uppercase; white-space: nowrap; }
-  .track i { color: var(--green); font-style: normal; margin-left: 28px; }
+  .track span { font-family: var(--title); font-weight: 800; font-size: 28px; text-transform: uppercase; white-space: nowrap; color: #fff; }
+  .track i { color: var(--yellow); font-style: normal; margin-left: 28px; }
   @keyframes slide { to { transform: translateX(-50%); } }
-  .alt { background: var(--surface); }
   .cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .cat { background: var(--surface); border: 1px solid var(--line); padding: 32px 28px; display: grid; gap: 12px; align-content: start; min-height: 280px; transition: transform .25s, border-color .25s, background .25s; border-radius: 6px; }
-  .cat:hover { transform: translateY(-6px); border-color: var(--green); background: #12301e; }
-  .n { font-family: var(--title); font-size: 56px; color: var(--green); font-weight: 800; line-height: 1; }
-  .cat h3 { font-size: 40px; } .cat p { color: var(--mut); margin: 0; }
-  .go { margin-top: auto; font-family: var(--title); font-weight: 800; text-transform: uppercase; color: var(--yellow); font-size: 20px; letter-spacing: .05em; }
+  .cat { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: transform .25s, box-shadow .25s; }
+  .cat:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(11,74,31,.18); }
+  .cat img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .6s; } .cat:hover img { transform: scale(1.05); }
+  .cat { overflow: hidden; }
+  .cat-b { padding: 24px 24px 26px; display: grid; gap: 10px; align-content: start; }
+  .n { font-family: var(--title); font-size: 44px; color: var(--green); font-weight: 800; line-height: 1; }
+  .cat h3 { font-size: 38px; color: var(--green-d); } .cat p { color: var(--mut); margin: 0; }
+  .go { font-family: var(--title); font-weight: 800; text-transform: uppercase; color: var(--green); font-size: 20px; letter-spacing: .05em; margin-top: 6px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .box { border: 1px solid var(--line); padding: 36px 32px; display: grid; gap: 18px; align-content: start; border-radius: 6px; background: var(--bg); }
-  .box.hi { background: linear-gradient(160deg, #14471f, #0d2d16); border-color: var(--green); }
-  .box h3 { font-size: 48px; color: var(--yellow); }
-  .box ul { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--ink); } .box .btn { justify-self: start; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+  .box img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+  .box-b { padding: 28px; display: grid; gap: 16px; align-content: start; }
+  .box.hi { background: var(--green-d); color: #fff; border-color: var(--green-d); }
+  .box h3 { font-size: 48px; color: var(--green-d); } .box.hi h3 { color: var(--yellow); }
+  .box ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; } .box .btn { justify-self: start; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   .steps li { border-top: 4px solid var(--yellow); padding-top: 18px; display: grid; gap: 10px; }
-  .steps span { font-family: var(--title); font-size: 48px; font-weight: 800; color: var(--green); line-height: 1; }
-  .steps h3 { font-size: 32px; } .steps p { color: var(--mut); margin: 0; }
+  .steps span { font-family: var(--title); font-size: 48px; font-weight: 800; color: var(--yellow); line-height: 1; }
+  .steps h3 { font-size: 32px; } .steps p { color: #dff0e3; margin: 0; }
   .faq-w { max-width: 900px; }
   details { border-bottom: 1px solid var(--line); padding: 20px 0; }
-  summary { cursor: pointer; font-family: var(--title); text-transform: uppercase; font-weight: 700; font-size: 26px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary { cursor: pointer; font-family: var(--title); text-transform: uppercase; font-weight: 700; font-size: 26px; list-style: none; display: flex; justify-content: space-between; gap: 16px; color: var(--green-d); }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; color: var(--yellow); font-size: 32px; line-height: 1; }
+  summary::after { content: '+'; color: var(--green); font-size: 32px; line-height: 1; }
   details[open] summary::after { content: '−'; }
   details p { color: var(--mut); margin: 12px 0 0; max-width: 640px; }
-  .final { background: linear-gradient(120deg, #1f8a2f, var(--lime)); color: #04130a; padding: clamp(56px, 9vw, 110px) 0; text-align: center; }
-  .final h2 { font-size: clamp(44px, 8vw, 104px); } .final p { font-size: 20px; font-weight: 500; margin: 14px 0 28px; }
-  .final .ctas { justify-content: center; } .final .btn-o { border-color: #04130a; color: #04130a; } .final .btn-o:hover { background: #04130a; color: var(--ink); }
+  .final { position: relative; color: #fff; text-align: center; padding: clamp(64px, 10vw, 120px) 0; overflow: hidden; }
+  .final img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .final-s { position: absolute; inset: 0; background: rgba(11,74,31,.86); }
+  .final .wrap { position: relative; }
+  .final h2 { font-size: clamp(44px, 8vw, 104px); } .final p { font-size: 20px; margin: 14px 0 28px; }
+  .final .ctas { justify-content: center; }
   @media (max-width: 860px) {
-    .hero-in { grid-template-columns: 1fr; } .hero-l { order: -1; max-width: 280px; margin: 0 auto; }
+    .hero { min-height: calc(100svh - var(--hdr)); }
+    .hero-in { padding-top: 56px; padding-bottom: 28px; }
     .stats-in { grid-template-columns: 1fr 1fr; } .cats, .two, .steps { grid-template-columns: 1fr; }
-    .c1 { left: -10%; } .c2 { right: -6%; }
+    .ctas .btn { flex: 1 1 100%; }
+    .segs { margin-top: 28px; }
   }
 </style>
